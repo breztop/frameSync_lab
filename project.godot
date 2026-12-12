@@ -14,11 +14,15 @@ config/name="frameSync_lab"
 config/version="0.12"
 run/main_scene="res://scenes/lab.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://asset/logo.png"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.025, 0.04, 0.065, 1)
+config/icon="res://asset/logo-128.png"
 config/windows_native_icon="res://asset/logo.ico"
 
 [display]
 
+window/size/viewport_width=1152
+window/size/viewport_height=648
 window/size/window_width_override=1152
 window/size/window_height_override=648
 window/stretch/mode="canvas_items"

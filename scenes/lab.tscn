@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bpjbos8xxkdcv" path="res://scenes/lab.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/background.tscn" id="2"]
 [ext_resource type="Theme" path="res://scenes/interface_theme.tres" id="3"]
-[ext_resource type="Texture2D" path="res://asset/logo.png" id="4_logo"]
+[ext_resource type="Texture2D" path="res://asset/logo-128.png" id="4_logo"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 bg_color = Color(0.018, 0.03, 0.05, 1)
@@ -17,9 +17,8 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[sub_resource type="SystemFont" id="Digits"]
-font_names = PackedStringArray("Consolas", "Cascadia Mono", "DejaVu Sans Mono", "Menlo", "Courier New")
-font_weight = 700
+[sub_resource type="StyleBoxFlat" id="ColorBarsReadout"]
+bg_color = Color(0, 0, 0, 1)
 
 [node name="Lab" type="Control" unique_id=273935124]
 layout_mode = 3
@@ -30,6 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3")
 script = ExtResource("1")
+color_bars_readout_style = SubResource("ColorBarsReadout")
 
 [node name="Background" parent="." unique_id=1098137869 instance=ExtResource("2")]
 layout_mode = 1
@@ -49,6 +49,7 @@ offset_left = 44.0
 offset_top = 28.0
 offset_right = 700.0
 offset_bottom = 61.0
+theme = ExtResource("3")
 theme_override_font_sizes/font_size = 23
 text = "FRAME SYNC LAB"
 
@@ -100,47 +101,51 @@ offset_left = 80.0
 offset_top = 215.0
 offset_right = 1072.0
 offset_bottom = 433.0
+theme = ExtResource("3")
 theme_override_styles/panel = SubResource("Panel")
 
 [node name="Time" type="Label" parent="Interface/Readout" unique_id=958892109]
 layout_mode = 0
+anchor_right = 1.0
 offset_left = 20.0
 offset_top = 8.0
-offset_right = 972.0
+offset_right = -20.0
 offset_bottom = 101.0
-theme_override_fonts/font = SubResource("Digits")
 theme_override_font_sizes/font_size = 76
 text = "00:00:00.000"
 horizontal_alignment = 1
 
 [node name="Frame" type="Label" parent="Interface/Readout" unique_id=608033581]
 layout_mode = 0
+anchor_right = 1.0
 offset_left = 20.0
 offset_top = 104.0
-offset_right = 972.0
+offset_right = -20.0
 offset_bottom = 140.0
-theme_override_fonts/font = SubResource("Digits")
 theme_override_font_sizes/font_size = 27
 text = "UPDATE #000000000  |  dt -- ms"
 horizontal_alignment = 1
 
 [node name="Stats" type="Label" parent="Interface/Readout" unique_id=1678555243]
 layout_mode = 0
+anchor_right = 1.0
 offset_left = 20.0
 offset_top = 145.0
-offset_right = 972.0
+offset_right = -20.0
 offset_bottom = 175.0
 text = "等待开始"
 horizontal_alignment = 1
 
 [node name="Config" type="Label" parent="Interface/Readout" unique_id=165677739]
 layout_mode = 0
+anchor_right = 1.0
 offset_left = 12.0
 offset_top = 182.0
-offset_right = 980.0
+offset_right = -12.0
 offset_bottom = 210.0
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
+text_overrun_behavior = 3
 
 [node name="SettingsPanel" type="ColorRect" parent="Interface" unique_id=680772446]
 visible = false
@@ -331,7 +336,9 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
-text = "[url=https://github.com/breztop/frameSync_lab]GitHub · breztop/frameSync_lab[/url]
+text = "作者 · [url=https://brez.top/]微风中的快乐（brez.top）[/url]
+
+[url=https://github.com/breztop/frameSync_lab]GitHub · breztop/frameSync_lab[/url]
 
 [url=https://github.com/breztop/frameSync_lab/blob/main/LICENSE]开源协议 · GPL-3.0[/url]
 

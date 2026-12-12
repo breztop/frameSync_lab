@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 extends Control
 
+enum Mode { LIGHT, DESKTOP, HIGH, MEDIUM }
+
 var mode := 0
 var elapsed := 0.0
 var speed := 1.0
@@ -24,7 +26,10 @@ func configure(config: Dictionary) -> void:
 	points.clear()
 	velocities.clear()
 	colors.clear()
-	for i in element_count:
+	var count := mini(element_count, 12) if mode == Mode.DESKTOP else element_count
+	if mode != Mode.DESKTOP and mode != Mode.HIGH:
+		count = 0
+	for i in count:
 		points.append(Vector2(rng.randf() * 1152.0, rng.randf() * 648.0))
 		velocities.append(Vector2(rng.randf_range(-70, 70), rng.randf_range(-50, 50)))
 		colors.append(Color.from_hsv(rng.randf(), 0.55, 0.95))
@@ -46,26 +51,26 @@ func configure(config: Dictionary) -> void:
 func update_frame(usec: int, _number: int) -> void:
 	elapsed = usec / 1000000.0
 	var shader := $Texture.material as ShaderMaterial
-	if shader != null and shader.shader != null:
+	if mode != Mode.LIGHT and speed != 0.0 and shader != null and shader.shader != null:
 		shader.set_shader_parameter("elapsed", elapsed)
-	queue_redraw()
+	if mode == Mode.DESKTOP or mode == Mode.HIGH:
+		queue_redraw()
 
 
 func _draw() -> void:
-	if not resource_error.is_empty() or (mode != 1 and mode != 2):
+	if not resource_error.is_empty() or points.is_empty():
 		return
-	var count := mini(element_count, 12) if mode == 1 else element_count
-	for i in count:
+	for i in points.size():
 		var p := points[i] + velocities[i] * elapsed * speed
 		p = Vector2(fposmod(p.x, 1152.0), fposmod(p.y, 648.0))
-		if mode == 2:
+		if mode == Mode.HIGH:
 			draw_rect(Rect2(p, Vector2(3, 7) * density), colors[i])
 		else:
 			draw_style_box(_window_style(), Rect2(p, Vector2(220, 104)))
 			draw_rect(Rect2(p, Vector2(220, 20)), colors[i].darkened(0.6))
 			for line in 4:
 				var offset := fposmod(elapsed * speed * 18.0 + line * 19.0, 76.0)
-				draw_string(ThemeDB.fallback_font, p + Vector2(8, 27 + offset),
+				draw_string(get_theme_default_font(), p + Vector2(8, 27 + offset),
 					"BreFlow  Aa 012345  演示文本", HORIZONTAL_ALIGNMENT_LEFT, 205, 12, Color.WHITE)
 
 

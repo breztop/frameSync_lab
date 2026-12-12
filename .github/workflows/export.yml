@@ -1,4 +1,4 @@
-name: Build and release desktop packages
+name: Build and release desktop and web packages
 
 on:
   push:
@@ -15,7 +15,7 @@ env:
   GODOT_VERSION: "4.7"
 
 jobs:
-  desktop:
+  release:
     name: Export, package and release
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y 7zip xz-utils unzip
+          sudo apt-get install -y 7zip xz-utils zip unzip
           seven_zip="$(command -v 7zz || command -v 7z || true)"
           if [ -z "$seven_zip" ]; then
             echo "::error::7-Zip installed but neither 7zz nor 7z is on PATH"
@@ -80,6 +80,7 @@ jobs:
           windows-arm64|Windows ARM64|FrameSyncLab.exe
           linux-x64|Linux x64|FrameSyncLab.x86_64
           linux-arm64|Linux ARM64|FrameSyncLab.arm64
+          web|Web|index.html
           macos-x64|macOS x64|FrameSyncLab.zip
           macos-arm64|macOS ARM64|FrameSyncLab.zip
           TARGETS
@@ -91,7 +92,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          for file in FrameSyncLab-windows-x64.7z FrameSyncLab-windows-arm64.7z FrameSyncLab-linux-x64.tar.xz FrameSyncLab-linux-arm64.tar.xz; do
+          for file in FrameSyncLab-windows-x64.7z FrameSyncLab-windows-arm64.7z FrameSyncLab-linux-x64.tar.xz FrameSyncLab-linux-arm64.tar.xz FrameSyncLab-web.zip; do
             test -s "dist/$file"
           done
           (cd dist && sha256sum * > SHA256SUMS.txt)
