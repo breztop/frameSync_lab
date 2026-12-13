@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 extends Control
 
-enum Mode { LIGHT, DESKTOP, HIGH, MEDIUM }
+enum Mode { LIGHT, DESKTOP, HIGH, MEDIUM, QUALITY }
 
 var mode := 0
 var elapsed := 0.0
@@ -17,6 +17,13 @@ var resource_error := ""
 
 func configure(config: Dictionary) -> void:
 	mode = config.mode_index
+	visible = mode != Mode.QUALITY
+	if not visible:
+		return
+	_configure_background(config)
+
+
+func _configure_background(config: Dictionary) -> void:
 	speed = config.speed
 	density = config.density
 	element_count = config.elements
@@ -49,6 +56,8 @@ func configure(config: Dictionary) -> void:
 
 
 func update_frame(usec: int, _number: int) -> void:
+	if mode == Mode.QUALITY:
+		return
 	elapsed = usec / 1000000.0
 	var shader := $Texture.material as ShaderMaterial
 	if mode != Mode.LIGHT and speed != 0.0 and shader != null and shader.shader != null:
@@ -60,6 +69,7 @@ func update_frame(usec: int, _number: int) -> void:
 func _draw() -> void:
 	if not resource_error.is_empty() or points.is_empty():
 		return
+	draw_set_transform(Vector2.ZERO, 0.0, size / Vector2(1152, 648))
 	for i in points.size():
 		var p := points[i] + velocities[i] * elapsed * speed
 		p = Vector2(fposmod(p.x, 1152.0), fposmod(p.y, 648.0))
