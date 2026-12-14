@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Regenerate the bundled UI font from the regular Noto Sans CJK collection."""
+"""Regenerate the bundled UI and quality fonts from sibling Noto Sans CJK collections."""
 
 import argparse
 from pathlib import Path
@@ -21,10 +21,22 @@ def main():
             if path.suffix in {".gd", ".tscn"}:
                 codepoints.update(ord(char) for char in path.read_text(encoding="utf-8") if not char.isascii())
 
+    generate(args.source, codepoints, "Frame Sync Lab UI", "Regular",
+             root / "asset/frame_sync_lab_ui.otf")
+    # Keep the test corpus independent from unrelated UI wording.
+    corpus = (root / "scenes/quality.gd").read_text(encoding="utf-8")
+    glyphs = set(range(0x20, 0x7F)) | {ord(c) for c in corpus if not c.isascii()}
+    for weight in ("Regular", "Light", "Bold"):
+        source = args.source.with_name(f"NotoSansCJK-{weight}.ttc")
+        generate(source, glyphs, "Frame Sync Lab Test", weight,
+                 root / f"asset/test_{weight.lower()}.otf")
+
+
+def generate(source, codepoints, family, weight, target):
     # The Simplified Chinese face is the third font in the upstream collection.
-    with TTFont(args.source, fontNumber=2, recalcTimestamp=False) as font:
-        if font["name"].getDebugName(1) != "Noto Sans CJK SC":
-            parser.error("expected Noto Sans CJK SC as the third font in the collection")
+    with TTFont(source, fontNumber=2, recalcTimestamp=False) as font:
+        if not font["name"].getDebugName(1).startswith("Noto Sans CJK SC"):
+            raise ValueError("expected Noto Sans CJK SC as the third font in the collection")
         options = subset.Options()
         options.name_IDs.extend([13, 14])
         subsetter = subset.Subsetter(options=options)
@@ -33,10 +45,10 @@ def main():
 
         # Give the subset its own family and PostScript name.
         names = {
-            1: "Frame Sync Lab UI",
-            3: "Frame Sync Lab UI Regular",
-            4: "Frame Sync Lab UI Regular",
-            6: "FrameSyncLabUI-Regular",
+            1: family, 2: weight, 16: family, 17: weight,
+            3: f"{family} {weight}",
+            4: f"{family} {weight}",
+            6: family.replace(" ", "") + "-" + weight,
         }
         for entry in font["name"].names:
             if entry.nameID in names:
@@ -48,8 +60,7 @@ def main():
 
         missing = codepoints.difference(font.getBestCmap())
         if missing:
-            parser.error("font is missing characters: " + "".join(map(chr, sorted(missing))))
-        target = root / "asset" / "frame_sync_lab_ui.otf"
+            raise ValueError("font is missing characters: " + "".join(map(chr, sorted(missing))))
         font.save(target)
         print(f"{target.name}: {len(codepoints)} characters, {target.stat().st_size:,} bytes")
 

@@ -2403,7 +2403,7 @@ License: Zlib
  3. This notice may not be removed or altered from any source distribution.
 
 
-Frame Sync Lab UI font (a subset of Noto Sans CJK SC Regular 2.004)
+Frame Sync Lab UI and Test fonts (subsets of Noto Sans CJK SC Regular, Light and Bold 2.004)
 
 Copyright 2014-2021 Adobe (http://www.adobe.com/).
 Source: https://github.com/notofonts/noto-cjk
