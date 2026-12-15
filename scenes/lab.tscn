@@ -17,8 +17,56 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[sub_resource type="StyleBoxFlat" id="ColorBarsReadout"]
-bg_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="SettingsBody"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.033, 0.052, 0.083, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ActiveTab"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.04, 0.11, 0.145, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+border_width_bottom = 2
+border_color = Color(0.34, 0.87, 0.78, 1)
+
+[sub_resource type="StyleBoxFlat" id="IdleTab"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="HoverTab"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.065, 0.115, 0.155, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="PlayButton"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(0.34, 0.87, 0.78, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="Lab" type="Control" unique_id=273935124]
 layout_mode = 3
@@ -29,72 +77,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3")
 script = ExtResource("1")
-color_bars_readout_style = SubResource("ColorBarsReadout")
 
 [node name="Background" parent="." unique_id=1098137869 instance=ExtResource("2")]
 layout_mode = 1
 
 [node name="Interface" type="CanvasLayer" parent="." unique_id=1662793075]
-
-[node name="Header" type="Panel" parent="Interface" unique_id=298415867]
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 1128.0
-offset_bottom = 130.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Panel")
-
-[node name="Title" type="Label" parent="Interface" unique_id=2128885762]
-offset_left = 44.0
-offset_top = 28.0
-offset_right = 700.0
-offset_bottom = 61.0
-theme = ExtResource("3")
-theme_override_font_sizes/font_size = 23
-text = "FRAME SYNC LAB"
-
-[node name="Actions" type="HBoxContainer" parent="Interface" unique_id=988672166]
-offset_left = 44.0
-offset_top = 76.0
-offset_right = 1108.0
-offset_bottom = 114.0
-theme = ExtResource("3")
-theme_override_constants/separation = 10
-
-[node name="Start" type="Button" parent="Interface/Actions" unique_id=1308367254]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.4, 0.94, 0.88, 1)
-text = "新一轮  N"
-
-[node name="Stop" type="Button" parent="Interface/Actions" unique_id=1992083790]
-layout_mode = 2
-text = "结束  Space"
-
-[node name="Export" type="Button" parent="Interface/Actions" unique_id=557129084]
-layout_mode = 2
-text = "结束并导出  E"
-
-[node name="Spacer" type="Control" parent="Interface/Actions" unique_id=616533866]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
-
-[node name="Logs" type="Button" parent="Interface/Actions" unique_id=515652746]
-layout_mode = 2
-text = "打开日志"
-
-[node name="Settings" type="Button" parent="Interface/Actions" unique_id=1132972610]
-layout_mode = 2
-text = "设置  Tab"
-
-[node name="About" type="Button" parent="Interface/Actions" unique_id=1766483083]
-layout_mode = 2
-text = "关于"
-
-[node name="Hide" type="Button" parent="Interface/Actions" unique_id=124159812]
-layout_mode = 2
-tooltip_text = "隐藏整个顶部工具栏，按 H 恢复。"
-text = "隐藏  H"
 
 [node name="Readout" type="Panel" parent="Interface" unique_id=1683750136]
 offset_left = 80.0
@@ -180,76 +167,329 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 26
-text = "设置"
+text = "测试设置"
+
+[node name="About" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Header" unique_id=1766483083]
+layout_mode = 2
+text = "关于"
+
+[node name="Fullscreen" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Header"]
+layout_mode = 2
+text = "全屏   F11"
 
 [node name="Close" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Header" unique_id=1166274697]
 layout_mode = 2
-text = "返回测试  Esc"
+text = "返回测试   Esc"
 
-[node name="Tabs" type="TabContainer" parent="Interface/SettingsPanel/Panel/Margin/Content" unique_id=1508447459]
+[node name="Tabs" type="TabContainer" parent="Interface/SettingsPanel/Panel/Margin/Content"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("SettingsBody")
+theme_override_styles/tab_selected = SubResource("ActiveTab")
+theme_override_styles/tab_unselected = SubResource("IdleTab")
+theme_override_styles/tab_hovered = SubResource("HoverTab")
+theme_override_colors/font_selected_color = Color(0.42, 0.96, 0.88, 1)
+theme_override_colors/font_unselected_color = Color(0.66, 0.74, 0.83, 1)
 current_tab = 0
 
-[node name="Background" type="MarginContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs" unique_id=762484751]
+[node name="Background" type="MarginContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 10
 metadata/_tab_index = 0
 
-[node name="Scroll" type="ScrollContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background" unique_id=1228113015]
+[node name="Layout" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background"]
 layout_mode = 2
-horizontal_scroll_mode = 0
+theme_override_constants/separation = 22
 
-[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Scroll" unique_id=1755563669]
+[node name="Choices" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout"]
 layout_mode = 2
+theme_override_constants/separation = 12
+custom_minimum_size = Vector2(442, 0)
+
+[node name="Split" type="VSeparator" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout"]
+layout_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
 size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Choices"]
+layout_mode = 2
+text = "测试背景"
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.4, 0.88, 0.82, 1)
+
+[node name="Modes" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Choices"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_vertical = 3
+
+[node name="Title" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+
+[node name="Hint" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Detail"]
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.75, 0.83, 1)
+
+[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Detail"]
+layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Display" type="MarginContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs" unique_id=1547164080]
-visible = false
+[node name="Preview" type="AspectRatioContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Detail"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 10
+mouse_filter = 2
+size_flags_vertical = 3
+ratio = 1.77778
+
+[node name="Texture" type="ColorRect" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Detail/Preview"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OpenQuality" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Background/Layout/Detail"]
+layout_mode = 2
+text = "选择画质图案"
+visible = false
+
+[node name="Quality" type="MarginContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs"]
+layout_mode = 2
+visible = false
 metadata/_tab_index = 1
 
-[node name="Scroll" type="ScrollContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display" unique_id=1754943733]
+[node name="Layout" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality"]
 layout_mode = 2
-horizontal_scroll_mode = 0
+theme_override_constants/separation = 22
 
-[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Scroll" unique_id=187680143]
+[node name="Choices" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+custom_minimum_size = Vector2(442, 0)
+
+[node name="Split" type="VSeparator" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout"]
+layout_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+
+[node name="StaticTitle" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Choices"]
+layout_mode = 2
+text = "静态图案"
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.4, 0.88, 0.82, 1)
+
+[node name="Static" type="GridContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Choices"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="MotionTitle" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Choices"]
+layout_mode = 2
+text = "动态播放"
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.4, 0.88, 0.82, 1)
+
+[node name="Motion" type="GridContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Choices"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="Title" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+
+[node name="Hint" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Detail"]
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.75, 0.83, 1)
+
+[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_vertical = 3
+
+[node name="Keys" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Detail"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.65, 0.76, 0.84, 1)
+text = "P / Shift + P 切换图案    F 翻页    Q 返回速率测试"
+
+[node name="Playback" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Detail/Playback"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
+text = "播放所选"
+theme_override_styles/normal = SubResource("PlayButton")
+theme_override_colors/font_color = Color(0.025, 0.09, 0.12, 1)
 
-[node name="Record" type="MarginContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs" unique_id=1517102832]
-visible = false
+[node name="Loop" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Quality/Layout/Detail/Playback"]
 layout_mode = 2
-theme_override_constants/margin_left = 14
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 14
-theme_override_constants/margin_bottom = 10
+size_flags_horizontal = 3
+text = "同步轮播全部"
+tooltip_text = "按 UTC 时间轮播 14 个图案，每项 12 秒，使用固定参数。"
+
+[node name="Display" type="MarginContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs"]
+layout_mode = 2
+visible = false
 metadata/_tab_index = 2
 
-[node name="Scroll" type="ScrollContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record" unique_id=1057055611]
+[node name="Layout" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display"]
 layout_mode = 2
-horizontal_scroll_mode = 0
+theme_override_constants/separation = 22
 
-[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Scroll" unique_id=1666735485]
+[node name="Choices" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout"]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_constants/separation = 12
+custom_minimum_size = Vector2(442, 0)
+
+[node name="Split" type="VSeparator" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout"]
+layout_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout/Choices"]
+layout_mode = 2
+text = "窗口尺寸"
+theme_override_font_sizes/font_size = 21
+
+[node name="Hint" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout/Choices"]
+layout_mode = 2
+text = "仅调整本机窗口，不改变采集或接收端的尺寸。"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.75, 0.83, 1)
+
+[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout/Choices"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout/Detail"]
+layout_mode = 2
+text = "帧率控制"
+theme_override_font_sizes/font_size = 21
+
+[node name="Hint" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout/Detail"]
+layout_mode = 2
+text = "建议从 60 FPS 和开启垂直同步开始测试。"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.75, 0.83, 1)
+
+[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Display/Layout/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Record" type="MarginContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs"]
+layout_mode = 2
+visible = false
+metadata/_tab_index = 3
+
+[node name="Layout" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Choices" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+custom_minimum_size = Vector2(442, 0)
+
+[node name="Split" type="VSeparator" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout"]
+layout_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Choices"]
+layout_mode = 2
+text = "采集与接收"
+theme_override_font_sizes/font_size = 21
+
+[node name="Hint" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Choices"]
+layout_mode = 2
+text = "仅作记录，不会修改 BreFlow 配置。"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.75, 0.83, 1)
+
+[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Choices"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Detail"]
+layout_mode = 2
+text = "设备与备注"
+theme_override_font_sizes/font_size = 21
+
+[node name="Hint" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Detail"]
+layout_mode = 2
+text = "填写本轮的设备信息和测试条件。"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.65, 0.75, 0.83, 1)
+
+[node name="Fields" type="VBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 12
+size_flags_vertical = 3
+
+[node name="Actions" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Choices"]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 8
+
+[node name="Start" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Choices/Actions" unique_id=1308367254]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.94, 0.88, 1)
+text = "新一轮  N"
+
+[node name="Stop" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Choices/Actions" unique_id=1992083790]
+layout_mode = 2
+text = "结束  Space"
+
+[node name="Export" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Choices/Actions" unique_id=557129084]
+layout_mode = 2
+text = "结束并导出  E"
+
+[node name="Files" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Detail"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Logs" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Detail/Files" unique_id=515652746]
+layout_mode = 2
+text = "打开日志"
+
+[node name="Folder" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Tabs/Record/Layout/Detail/Files" unique_id=304968692]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "打开记录目录"
 
 [node name="Footer" type="HBoxContainer" parent="Interface/SettingsPanel/Panel/Margin/Content" unique_id=1393458222]
 layout_mode = 2
 
-[node name="Folder" type="Button" parent="Interface/SettingsPanel/Panel/Margin/Content/Footer" unique_id=304968692]
+[node name="Status" type="Label" parent="Interface/SettingsPanel/Panel/Margin/Content/Footer"]
 layout_mode = 2
-text = "打开记录目录"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.62, 0.72, 0.8, 1)
+
+[node name="Sync" type="CheckButton" parent="Interface/SettingsPanel/Panel/Margin/Content/Footer"]
+layout_mode = 2
+text = "按系统时间同步"
+tooltip_text = "两端需校准系统时钟，使用相同版本、画面参数与客户区尺寸。速率测试仍在后台记录本机更新间隔。"
 
 [node name="AboutPanel" type="ColorRect" parent="Interface" unique_id=50344618]
 visible = false
@@ -288,7 +528,7 @@ text = "关于"
 
 [node name="Close" type="Button" parent="Interface/AboutPanel/Panel/Margin/Content/Header" unique_id=615990618]
 layout_mode = 2
-text = "返回测试  Esc"
+text = "返回测试   Esc"
 
 [node name="Identity" type="HBoxContainer" parent="Interface/AboutPanel/Panel/Margin/Content"]
 layout_mode = 2
@@ -319,7 +559,7 @@ custom_minimum_size = Vector2(78, 34)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.4, 0.94, 0.88, 1)
 theme_override_font_sizes/font_size = 18
-text = "v0.12"
+text = "v2.0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -327,7 +567,7 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.62, 0.69, 0.76, 1)
 theme_override_font_sizes/font_size = 16
-text = "离线画面延迟与帧稳定性测试工具。"
+text = "离线画面延迟、帧稳定性与画质检验工具。"
 
 [node name="Divider" type="HSeparator" parent="Interface/AboutPanel/Panel/Margin/Content"]
 layout_mode = 2
